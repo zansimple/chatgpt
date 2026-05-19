@@ -1,0 +1,31 @@
+{
+  "name": "chatgpt-desktop",
+  "version": "1.0.0",
+  "description": "ChatGPT 桌面封装（Electron）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node build-icon.js",
+    "build:win": "npm run icon && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.33.5"
+  },
+  "build": {
+    "appId": "com.local.chatgpt.desktop",
+    "productName": "ChatGPT",
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}
